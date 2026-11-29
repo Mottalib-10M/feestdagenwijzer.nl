@@ -12,8 +12,8 @@ const description = 'Wie Feestdagenwijzer maakt: Radif Partners, onafhankelijk v
 const s = (k: string, t: string) => srcLink(k, lang, t);
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[profilePageSchema({ path, lang }), breadcrumbSchema([{ name: 'Start', path: route('home', lang) }, { name: 'Over ons', path }])]} breadcrumbs={[{ label: 'Over ons' }]}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold md:text-4xl">Over {SITE_NAMES[lang]}</h1></header>
   <article class="prose prose-slate max-w-none">
-    <h1>Over {SITE_NAMES[lang]}</h1>
     <p>{AUTHOR_DESC.nl}</p>
     <h2>Waarom deze site er is</h2>
     <p>Wie “feestdagen 2027” zoekt, vond in november 2026 vooral lijsten: sommige nog met de feestdagen van 2023, andere met Hemelvaart op de verkeerde donderdag, en geen enkele die uitrekende wat een verlofdag rond een feestdag oplevert. Deze site zet de officiële lijst naast de weekdag, zegt per feestdag wat de Rijksoverheid over vrij zijn schrijft, rekent de brugdagen en werkdagen uit en legt de schoolvakanties van de drie regio’s ernaast.</p>

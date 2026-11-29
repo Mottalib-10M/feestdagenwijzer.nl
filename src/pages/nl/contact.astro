@@ -7,8 +7,8 @@ const lang = 'nl';
 const description = 'Meld ons een feestdag, brugdag of schoolvakantie die niet klopt, of vraag hoe u de aftelling naar de volgende feestdag op uw eigen website plaatst.';
 ---
 <PageLayout title="Contact Feestdagenwijzer: fout melden of widget plaatsen" description={description} lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: 'Contact', description, path: route('contact', lang), lang })]} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold md:text-4xl">Contact</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Contact</h1>
     <p>Per e-mail, antwoord doorgaans binnen een week: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     <h2>Er staat een fout op een pagina</h2>
     <p>Noem de pagina, de datum die volgens u niet klopt en, als u die heeft, de bekendmaking van de Rijksoverheid of uw cao waar het anders staat. We leggen het naast de bron en passen de pagina aan als we ons vergist hebben.</p>

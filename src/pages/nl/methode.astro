@@ -16,8 +16,8 @@ const g = K.gaussStappen(2027);
 const bd = K.brugdagen(2027);
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: title, description, path, lang }), breadcrumbSchema([{ name: 'Start', path: route('home', lang) }, { name: 'Methode', path }])]} breadcrumbs={[{ label: 'Methode' }]}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold md:text-4xl">Methode: zo rekent Feestdagenwijzer</h1></header>
   <article class="prose prose-slate max-w-none">
-    <h1>Methode: zo rekent Feestdagenwijzer</h1>
     <p>Alle rekenhulpen draaien op één motor in uw browser. Hieronder staat per onderdeel welke regel we volgen, uit welke bron en hoe we dat controleren. Gegevens gelezen op {d(K.LEESDATUM)}.</p>
     <h2>De elf officiële feestdagen</h2>
     <p>De lijst volgt de <Fragment set:html={s('rijks-feestdagen', 'Rijksoverheid')} />: Nieuwjaarsdag, Goede Vrijdag, Eerste en Tweede Paasdag, Koningsdag, Bevrijdingsdag, Hemelvaartsdag, Eerste en Tweede Pinksterdag, Eerste en Tweede Kerstdag. Koningsdag is 27 april, behalve als dat een zondag is: dan wordt hij op zaterdag 26 april gevierd (zo in 2025 en 2031). Een feestdag in het weekend wordt in Nederland niet vervangen door een andere dag.</p>

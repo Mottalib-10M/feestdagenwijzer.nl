@@ -7,7 +7,7 @@ const lang = 'nl';
 const code = `<iframe src="${SITE_URL}/embed/${lang}/feestdagen/" title="Aftelling naar de volgende Nederlandse feestdag" width="100%" height="560" style="border:0;max-width:1100px" loading="lazy"></iframe>`;
 ---
 <PageLayout title="Feestdagenwijzer insluiten: aftelling naar de volgende feestdag" description="Plaats de aftelling naar de volgende Nederlandse feestdag gratis op de site van uw vereniging, school of redactie: code één keer kopiëren, nieuwe jaren verschijnen vanzelf." lang={lang} noindex={true} jsonLd={[breadcrumbSchema([{ name: 'Start', path: route('home', lang) }, { name: 'Widget', path: route('widget', lang) }])]} breadcrumbs={[{ label: 'Widget' }]} showAuthor={false}>
-  <header class="mb-6">
+  <header slot="bandeau">
     <h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Feestdagenwijzer insluiten</h1>
     <p class="mt-3 text-lg text-navy-700">Voor personeelsverenigingen, sportclubs, scholen en lokale media: één keer kopiëren, daarna loopt de aftelling vanzelf door naar het volgende jaar.</p>
   </header>

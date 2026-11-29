@@ -16,8 +16,8 @@ const g = K.gaussStappen(2027);
 const bd = K.brugdagen(2027);
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: title, description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Method', path }])]} breadcrumbs={[{ label: 'Method' }]}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold md:text-4xl">Method: how Feestdagenwijzer calculates</h1></header>
   <article class="prose prose-slate max-w-none">
-    <h1>Method: how Feestdagenwijzer calculates</h1>
     <p>Every tool runs on one engine in your browser. Below, for each part, the rule we follow, its source and how we test it. Data read on {d(K.LEESDATUM)}.</p>
     <h2>The eleven official holidays</h2>
     <p>The list follows the <Fragment set:html={s('gov-feestdagen-en', 'government')} />: New Year's Day, Good Friday, Easter Sunday and Monday, King's Day, Liberation Day, Ascension Day, Whit Sunday and Monday, Christmas Day and Boxing Day. King's Day is 27 April unless that is a Sunday, when it moves to Saturday 26 April (as in 2025 and 2031). A holiday at the weekend is not replaced by another day in the Netherlands.</p>
