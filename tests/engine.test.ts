@@ -151,10 +151,16 @@ describe('Schoolvakanties (Rijksoverheid, per regio)', () => {
 
 describe('Algemene termijnenwet', () => {
   it('art. 3: negen algemeen erkende dagen per jaar (Goede Vrijdag gelijkgesteld)', () => {
-    expect(algemeenErkend(2027).size).toBe(9);
+    expect(algemeenErkend(2027).size).toBe(10); // 9 + 7 mei 2027 (Besluit van 1 juli 2025)
+    expect(algemeenErkend(2029).size).toBe(9);
   });
-  it('art. 1: einde op Hemelvaart 2027 schuift naar vrijdag 7 mei; einde op zaterdag 25 december 2027 naar maandag 27 december', () => {
-    expect(verleng('2027-05-06').verlengd).toBe('2027-05-07');
+  it('art. 1: einde op Hemelvaart 2027 schuift over de gelijkgestelde 7 mei naar maandag 10 mei; einde op zaterdag 25 december 2027 naar maandag 27 december', () => {
+    expect(verleng('2027-05-06').verlengd).toBe('2027-05-10');
+    expect(verleng('2027-05-05').verlengd).toBe('2027-05-10');
+    expect(verleng('2028-04-27').verlengd).toBe('2028-05-01');
+    expect(verleng('2028-05-25').verlengd).toBe('2028-05-29');
+    expect(verleng('2026-01-01').verlengd).toBe('2026-01-05');
+    expect(verleng('2027-05-06').redenen.map((r) => r.reden)).toContain('gelijkgesteld');
     const k = verleng('2027-12-25');
     expect(k.verlengd).toBe('2027-12-27'); expect(k.dagen).toBe(2); expect(k.redenen.map((r) => r.reden)).toEqual(['eerste-kerstdag', 'tweede-kerstdag']);
     expect(verleng('2028-01-01').verlengd).toBe('2028-01-03');

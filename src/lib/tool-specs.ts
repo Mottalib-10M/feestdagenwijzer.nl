@@ -9,7 +9,7 @@ import { formatNumber, formatDecimal, TAG, type Lang } from './format';
 import { officieel, vrijeDagen, datum, defOf, isVrij, VRIJ, STATUS_TEKST, STATUS_KLEIN, statusVol, vrijOpDatum, PROFIELEN, PROFIEL_NAAM, FEESTDAGEN, optiesVoor, volgende, type FeestId, type Profiel, type Opties, type Status } from './engine/feestdagen';
 import { optimaliseer, bruggen, brugdagen, werkdagen, weekdagen, werkdagenTussen } from './engine/bruggen';
 import { kalender, SCHOOLJAREN, REGIOS, REGIO_KORT, REGIO_NAAM, VAKS, VAK_NAAM, ADVIES, dagen, weekdagenIn, volgendeVakantie, regiosMetVakantie, zelfdeOveral, PROVINCIE_NAMEN, keuzes, regioVan, sj, type Regio, type Vak, type Periode } from './engine/school';
-import { verleng } from './engine/termijnen';
+import { verleng, GELIJKGESTELD } from './engine/termijnen';
 import { paaszondag, gaussStappen, fromIso, toIso, isWeekend, weekday, dayNum, isoWeek, weeksInYear } from './engine/dagen';
 
 export type Args = Record<string, number | string>;
@@ -328,16 +328,16 @@ function tmSpec(l: Lang, a: Args = {}): ToolSpec {
       const y = n(v, 'jaar'), m = n(v, 'maand') || 1, dmax = dayNum(y, m + 1, 1) - dayNum(y, m, 1), d = Math.min(Math.max(1, Math.round(n(v, 'dag') || 1)), dmax);
       const einde = toIso(dayNum(y, m, d)), L = Math.round(n(v, 'lengte'));
       const r = verleng(einde, L >= 3 ? toIso(dayNum(y, m, d) - L) : undefined, L >= 3 ? L : undefined);
-      const reden = (x: string) => (x === 'zaterdag' ? T(l, 'zaterdag', 'Saturday') : x === 'zondag' ? T(l, 'zondag', 'Sunday') : fname(x, l));
+      const reden = (x: string) => (x === 'zaterdag' ? T(l, 'zaterdag', 'Saturday') : x === 'zondag' ? T(l, 'zondag', 'Sunday') : x === 'gelijkgesteld' ? T(l, 'gelijkgestelde dag (Koninklijk Besluit)', 'day treated as a holiday by Royal Decree') : fname(x, l));
       return {
         label: T(l, `Termijn die eindigt op ${dWeek(einde, l)}`, `Deadline ending on ${dWeek(einde, l)}`),
         value: r.dagen ? dWeek(r.verlengd, l) : T(l, 'Geen verlenging', 'No extension'),
         sub: r.dagen ? T(l, `Verlengd met ${dagenTxt(r.dagen, l)} tot en met de eerstvolgende dag die geen zaterdag, zondag of algemeen erkende feestdag is (art. 1).`, `Extended by ${dagenTxt(r.dagen, l)} up to and including the first day that is not a Saturday, Sunday or generally recognised holiday (section 1).`) : T(l, 'De einddag is een gewone werkdag: de termijn verandert niet.', 'The last day is an ordinary working day: the deadline does not move.'),
         rows: [...r.redenen.map((x) => [dShort(x.date, l), reden(x.reden)] as [string, string]), ...(r.art2 ? [[T(l, 'Art. 2 toegepast', 'Section 2 applied'), T(l, 'minstens 2 tellende dagen', 'at least 2 counting days')] as [string, string]] : [])],
         table: {
-          caption: T(l, `Algemeen erkende feestdagen ${y} volgens artikel 3 (Goede Vrijdag gelijkgesteld)`, `Generally recognised holidays ${y} under section 3 (Good Friday treated alike)`),
+          caption: T(l, `Algemeen erkende feestdagen ${y} volgens artikel 3 (Goede Vrijdag en dagen bij Koninklijk Besluit gelijkgesteld)`, `Generally recognised holidays ${y} under section 3 (Good Friday and days set by Royal Decree treated alike)`),
           headers: [T(l, 'Dag', 'Day'), T(l, 'Datum', 'Date'), T(l, 'Termijn die hier eindigt loopt tot', 'A deadline ending here runs until')],
-          rows: ['nieuwjaarsdag', 'goede-vrijdag', 'tweede-paasdag', 'koningsdag', 'bevrijdingsdag', 'hemelvaartsdag', 'tweede-pinksterdag', 'eerste-kerstdag', 'tweede-kerstdag'].map((id) => { const dd = datum(id as FeestId, y); return [fname(id, l), dShort(dd, l), dShort(verleng(dd).verlengd, l)]; }),
+          rows: [...['nieuwjaarsdag', 'goede-vrijdag', 'tweede-paasdag', 'koningsdag', 'bevrijdingsdag', 'hemelvaartsdag', 'tweede-pinksterdag', 'eerste-kerstdag', 'tweede-kerstdag'].map((id) => [fname(id, l), datum(id as FeestId, y)]), ...GELIJKGESTELD.filter((dd) => dd.startsWith(`${y}-`)).map((dd) => [reden('gelijkgesteld'), dd])].sort((p, q) => p[1].localeCompare(q[1])).map(([nm, dd]) => [nm, dShort(dd, l), dShort(verleng(dd).verlengd, l)]),
           align: ['l', 'l', 'l'],
         },
         note: T(l, 'Geldt voor termijnen die in een wet staan (bezwaar, beroep, wettelijke betaaltermijnen); een afspraak in een contract alleen als het contract naar de wet verwijst. Niet voor termijnen die terugrekenen vanaf een gebeurtenis.', 'Applies to deadlines set by statute (objections, appeals, statutory payment terms); to a contractual term only if the contract refers to the Act. Not to periods counted backwards from an event.'),

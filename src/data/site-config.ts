@@ -10,7 +10,8 @@ export const CURRENCY = 'EUR';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-11-13';
+// Date du dernier commit qui touche le contenu, écrite par scripts/date-maj.mjs (prebuild) — MASTERFACTORY IV.8.2.
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"nl": "Onafhankelijke uitgever van rekenhulpen voor feestdagen, brugdagen, werkdagen en schoolvakanties in Nederland, op basis van de data van de Rijksoverheid", "en": "Independent publisher of calculators for Dutch public holidays, bridge days, working days and school holidays, built on the data published by the Dutch central government"};
 export const AUTHOR_DESC: Record<string, string> = {"nl": "Radif Partners bouwt rekenhulpen op publieke regels. Op deze site: de officiële feestdagen van Nederland zoals de Rijksoverheid ze publiceert, de brugdagen die eruit volgen, de werkdagen per maand en de schoolvakanties per regio, met per feestdag wat de Rijksoverheid zegt over vrij zijn. Alles rekent in uw browser; niets wordt verzonden. Radif Partners is geen overheid, geen vakbond en geen werkgeversorganisatie en beslist niets over uw verlof.", "en": "Radif Partners builds calculators on public rules. On this site: the official public holidays of the Netherlands as published by the central government, the bridge days that follow from them, working days per month and school holidays per region, with what the government says about having each holiday off. Everything runs in your browser; nothing is sent. Radif Partners is not a government body, a union or an employers' organisation and decides nothing about your leave."};

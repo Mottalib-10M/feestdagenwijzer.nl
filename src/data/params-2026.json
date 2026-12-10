@@ -16,6 +16,7 @@
     "rijks-tweede-pinksterdag": { "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/arbeidsovereenkomst-en-cao/is-tweede-pinksterdag-een-vrije-dag", "label": { "nl": "Rijksoverheid — Is Tweede Pinksterdag een vrije dag?", "en": "Rijksoverheid — Is Whit Monday a day off? (Dutch)" } },
     "rijks-cao": { "url": "https://www.rijksoverheid.nl/onderwerpen/arbeidsovereenkomst-en-cao/vraag-en-antwoord/wat-is-een-cao", "label": { "nl": "Rijksoverheid — Wat is een cao?", "en": "Rijksoverheid — What is a collective labour agreement (cao)? (Dutch)" } },
     "termijnenwet": { "url": "https://wetten.overheid.nl/BWBR0002448/2010-10-10", "label": { "nl": "Algemene termijnenwet, artikelen 1 tot 3 (wetten.overheid.nl)", "en": "Algemene termijnenwet (General Time Limits Act), sections 1 to 3 (wetten.overheid.nl, Dutch)" } },
+    "stcrt-2025-24713": { "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-24713.html", "label": { "nl": "Besluit van 1 juli 2025: 2 januari 2026, 15 mei 2026, 7 mei 2027, 28 april 2028 en 26 mei 2028 gelijkgesteld met een algemeen erkende feestdag (Staatscourant 2025, 24713)", "en": "Royal Decree of 1 July 2025: 2 January 2026, 15 May 2026, 7 May 2027, 28 April 2028 and 26 May 2028 treated as generally recognised holidays (Staatscourant 2025, 24713, Dutch)" } },
     "rijks-sv-2026": { "url": "https://www.rijksoverheid.nl/onderwerpen/schoolvakanties/overzicht-schoolvakanties-per-schooljaar/overzicht-schoolvakanties-2026-2027", "label": { "nl": "Rijksoverheid — Overzicht schoolvakanties 2026-2027", "en": "Rijksoverheid — School holidays 2026-2027 by region" } },
     "rijks-sv-2027": { "url": "https://www.rijksoverheid.nl/onderwerpen/schoolvakanties/overzicht-schoolvakanties-per-schooljaar/overzicht-schoolvakanties-2027-2028", "label": { "nl": "Rijksoverheid — Overzicht schoolvakanties 2027-2028", "en": "Rijksoverheid — School holidays 2027-2028 by region" } },
     "rijks-sv-2028": { "url": "https://www.rijksoverheid.nl/onderwerpen/schoolvakanties/overzicht-schoolvakanties-per-schooljaar/overzicht-schoolvakanties-2028-2029", "label": { "nl": "Rijksoverheid — Overzicht schoolvakanties 2028-2029", "en": "Rijksoverheid — School holidays 2028-2029 by region" } },
@@ -23,6 +24,7 @@
     "rijks-regios": { "url": "https://www.rijksoverheid.nl/onderwerpen/schoolvakanties/regios-schoolvakantie", "label": { "nl": "Rijksoverheid — Regio-indeling schoolvakanties (provincies en gemeenten)", "en": "Rijksoverheid — School-holiday regions (provinces and municipalities)" } },
     "rijks-copyright": { "url": "https://www.rijksoverheid.nl/copyright", "label": { "nl": "Rijksoverheid — Copyright: Creative Commons zero-verklaring (CC0 1.0)", "en": "Rijksoverheid — Copyright notice: Creative Commons Zero (CC0 1.0)" } }
   },
+  "gelijkgesteld": { "_uitleg": "Algemene termijnenwet art. 3 lid 3: dagen die de Kroon met een algemeen erkende feestdag gelijkstelt. Gelezen op 2026-12-11.", "bron": "stcrt-2025-24713", "dagen": ["2026-01-02", "2026-05-15", "2027-05-07", "2028-04-28", "2028-05-26"] },
   "schoolvakanties": {
     "2026": {
       "bron": "rijks-sv-2026",
